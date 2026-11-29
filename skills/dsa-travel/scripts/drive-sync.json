@@ -1,0 +1,11 @@
+{
+ "marker": "dsa-travel-sync.json",
+ "root_env": "TRAVEL_ROOT",
+ "data_dir": "data",
+ "kinds": {
+  "state": {"patterns": ["notes.md", "*.conflict-*", "skill-data/trips/*.conflict-*"]},
+  "trip": {"patterns": ["skill-data/trips/*.json", "skill-data/trips/*.md"]},
+  "source": {"patterns": ["raw/*"], "upload": false}
+ },
+ "_comment": "Notes (who travels, home base, standing needs) and each trip's JSON and prep notes go both ways: they are small and the Claude app plans from them. raw/ only comes down, so a booking confirmation can be dropped into the cloud folder from the phone."
+}
