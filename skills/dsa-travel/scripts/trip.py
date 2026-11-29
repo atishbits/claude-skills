@@ -11,6 +11,9 @@ Prints JSON with:
                the date the passport must stay valid until (return + 6 months)
   events       recurring events overlapping each stay (references/events.json)
   weather      flags per stay from the low/high/rain the model filled in
+  clothing     outfits per kind of day (work, formal, stadium, hike, ...) from
+               the trip's activities and references/dress.json; days with no
+               work are counted as casual
   prep         the before-you-leave checklist with a due date per item and
                whether it is overdue
 
@@ -32,8 +35,10 @@ MIN_CONNECTION_MIN = {"international": 120, "domestic": 60}
 OVERNIGHT_CONNECTION_MIN = 6 * 60   # a layover this long or more needs a plan
 STOPOVER_MIN = 24 * 60              # beyond this it is a stop, judged by its nights
 
+DRESS_FILE = os.path.join(common.REFERENCES, "dress.json")
+
 # (days before first departure, item, condition). Conditions: always,
-# international, child, elder, sale, cold, rain, hot, medicines.
+# international, child, elder, sale, cold, rain, hot, medicines, activities.
 PREP = [
     (90, "Check every passport is valid until {passport_valid_until} and has blank pages", "international"),
     (60, "Visa, eVisa or travel authorisation for each traveller and each transit country", "international"),
@@ -47,6 +52,7 @@ PREP = [
     (14, "Shopping list with target prices for sales during the trip; check voltage and warranty", "sale"),
     (14, "Medicine stock for the whole trip plus a few days, with prescriptions or a doctor's note", "medicines"),
     (14, "Warm layers, thermals, gloves and a hat for cold legs", "cold"),
+    (10, "Dress codes for planned events and work days; buy or borrow anything missing", "activities"),
     (10, "Wheelchair or assistance request with the airline, and seat choice near the aisle", "elder"),
     (7, "Re-check the forecast for each stop and finalise the packing list", "always"),
     (7, "Download offline maps, tickets and entertainment (kids' shows and games if a child travels)", "always"),
@@ -150,6 +156,49 @@ def weather_flags(stay):
     return flags
 
 
+def load_dress(path=DRESS_FILE):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["kinds"]
+
+
+def clothing(trip, legs, dress=None):
+    """Outfits per kind of day. Every day from first departure to return is
+    a day to dress for; a day with a work activity is a work day, every other
+    day is casual. Other activities add their outfits on top."""
+    dress = dress or load_dress()
+    first, last = _d(legs[0]["depart"]), _d(legs[-1]["arrive"])
+    days = [d.isoformat() for d in _dates(first, last + dt.timedelta(days=1))]
+    by_kind, unknown = {}, []
+    for a in trip.get("activities", []):
+        kind = a.get("kind")
+        if kind not in dress:
+            unknown.append({"kind": kind, "date": a.get("date"), "name": a.get("name")})
+            continue
+        by_kind.setdefault(kind, {"dates": set(), "names": []})
+        by_kind[kind]["dates"].add(a["date"][:10])
+        if a.get("name"):
+            by_kind[kind]["names"].append(a["name"])
+    work_dates = by_kind.get("work", {}).get("dates", set())
+    by_kind["casual"] = {"dates": {d for d in days if d not in work_dates}, "names": []}
+    if not by_kind["casual"]["dates"]:
+        del by_kind["casual"]
+
+    out = []
+    for kind, info in by_kind.items():
+        n = len(info["dates"])
+        spec = dress[kind]
+        out.append({"kind": kind, "label": spec["label"], "days": n,
+                    "dates": sorted(info["dates"]), "for": info["names"],
+                    "per_day": [{"item": i, "count": n} for i in spec.get("per_day", [])],
+                    "once": spec.get("once", [])})
+    order = list(dress)
+    out.sort(key=lambda k: order.index(k["kind"]))
+    res = {"trip_days": len(days), "kinds": out}
+    if unknown:
+        res["unknown_kinds"] = unknown
+    return res
+
+
 def summary(trip, today):
     legs, stays, issues = check(trip)
     out = {"name": trip.get("name"), "timeline": {"legs": legs, "stays": stays}, "issues": issues}
@@ -170,6 +219,12 @@ def summary(trip, today):
             out["events"].append({**e, "city": s.get("city"), "country": s["country"]})
 
     out["weather"] = [{"city": s.get("city"), "flags": weather_flags(s)} for s in stays]
+    out["clothing"] = clothing(trip, legs)
+    if trip.get("purpose") in ("work", "mixed") and not any(
+            a.get("kind") == "work" for a in trip.get("activities", [])):
+        out["issues"].append({"type": "work_trip_without_work_days"})
+    for u in out["clothing"].get("unknown_kinds", []):
+        out["issues"].append({"type": "unknown_activity_kind", **u})
 
     trav = trip.get("travellers", [])
     flags = {"always"}
@@ -181,6 +236,8 @@ def summary(trip, today):
         flags.add("elder")
     if any(t.get("medicines") for t in trav):
         flags.add("medicines")
+    if trip.get("activities"):
+        flags.add("activities")
     if any(e["kind"] == "sale" for e in out["events"]):
         flags.add("sale")
     for w in out["weather"]:

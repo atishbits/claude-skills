@@ -8,8 +8,9 @@ attach it, or ask it to find the bookings in your email) and it returns a prep p
   as Black Friday weekend if you are in the US then.
 - **Before you leave**: a checklist dated back from departure: passport validity, visas,
   insurance, forex, eSIM, cover at home, web check-in.
-- **Packing list**: fitted to the weather at each stop and to who travels (children, elders,
-  regular medicines).
+- **Packing list**: fitted to the weather at each stop, to who travels (children, elders,
+  regular medicines), and to what each day holds: outfits counted for work days, casual days and
+  each planned event (a formal dinner, a game, a hike, a temple visit).
 
 Claude does the judgment: reading bookings, researching weather, entry rules and local events,
 and writing the lists. Tested Python scripts (standard library only) do everything with one right
@@ -17,7 +18,7 @@ answer:
 
 | Script | Does |
 |---|---|
-| `trip.py summary` | connection times, nights without a stay, overlapping stays, trip dates, passport-valid-until date, weather flags, the dated prep checklist |
+| `trip.py summary` | connection times, nights without a stay, overlapping stays, trip dates, passport-valid-until date, weather flags, outfits per kind of day (from `references/dress.json`), the dated prep checklist |
 | `events.py` | recurring events in a country and date window, from `references/events.json` (US Thanksgiving and Black Friday, Easter holidays, clock changes, Golden Weeks, Christmas and Boxing Day, and others) |
 | `common.py --where` | the working folder |
 
@@ -34,7 +35,7 @@ data/
   notes.md                 who travels, home base, where bookings arrive (from notes-template.md)
   raw/                     booking confirmations or itineraries you drop in
   skill-data/trips/
-    <id>.json              the trip: legs, stays, weather, travellers by label, prep pack link
+    <id>.json              the trip: legs, stays, weather, purpose and activities, travellers by label, prep pack link
     <id>.md                short summary of the prep pack
 ```
 
