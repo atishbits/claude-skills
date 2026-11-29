@@ -90,7 +90,7 @@ in examples, and anything the skill generates from a user's own files stays in i
 
 `.claude-plugin/marketplace.json` makes this repository a plugin source. It lists every skill
 here: `news-briefing`, `portfolio-review`, `pdf-unlock`, `itr2-filing-assistant`, `advance-tax`,
-`bond-portfolio-monitor`, `mutual-fund-review`, `my-spendings` and `html-slides`. In Cowork, add the marketplace `atishbits/claude-skills` once and
+`bond-portfolio-monitor`, `mutual-fund-review`, `my-spendings`, `html-slides` and `dsa-travel`. In Cowork, add the marketplace `atishbits/claude-skills` once and
 install each plugin; in Claude Code:
 
     /plugin install news-briefing --marketplace atishbits/claude-skills
@@ -102,6 +102,7 @@ install each plugin; in Claude Code:
     /plugin install mutual-fund-review --marketplace atishbits/claude-skills
     /plugin install my-spendings --marketplace atishbits/claude-skills
     /plugin install html-slides --marketplace atishbits/claude-skills
+    /plugin install dsa-travel --marketplace atishbits/claude-skills
 
 An installed plugin follows this repository: update the plugin to get the latest commit. A skill
 can instead be symlinked into `~/.claude/skills/` from a clone, as described above; it then keeps

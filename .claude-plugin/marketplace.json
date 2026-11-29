@@ -94,6 +94,16 @@
         "./skills/html-slides"
       ],
       "homepage": "https://github.com/atishbits/claude-skills"
+    },
+    {
+      "name": "dsa-travel",
+      "description": "Prepare for a solo or family trip: itinerary checks, weather and entry research, sales, holidays and closures during the stay, a dated before-you-leave checklist and a packing list fitted to who travels. Finds bookings through an email connector and keeps trips in your cloud storage when a file-storage connector is connected.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dsa-travel"
+      ],
+      "homepage": "https://github.com/atishbits/claude-skills"
     }
   ]
 }

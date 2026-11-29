@@ -1,0 +1,50 @@
+{
+ "_comment": "Recurring events computable from a rule. Anything that moves with a lunar calendar or a retailer's choice (Lunar New Year, Diwali, Eid, mid-year sales, online shopping festivals, state tax-free weekends) is not here: look it up for the travel dates. Rule format: scripts/events.py docstring.",
+ "events": [
+  {"id": "new-year", "name": "New Year's Day", "kind": "closure", "countries": ["*"],
+   "when": {"fixed": "01-01"}, "tip": "Many shops, offices and some attractions closed; transport on holiday timetables."},
+
+  {"id": "us-presidents-day", "name": "Presidents' Day (US)", "kind": "sale", "countries": ["US"],
+   "when": {"nth_weekday": [2, 0, 3]}, "tip": "Long weekend; mattress, appliance and clothing sales. Government offices closed."},
+  {"id": "us-dst-start", "name": "Clocks go forward 1 hour (US/Canada)", "kind": "clock", "countries": ["US", "CA"],
+   "when": {"nth_weekday": [3, 6, 2]}, "tip": "Lose an hour overnight: recheck flight, check-out and tour times for that morning."},
+  {"id": "us-memorial-day", "name": "Memorial Day (US)", "kind": "sale", "countries": ["US"],
+   "when": {"nth_weekday": [5, 0, -1]}, "tip": "Long weekend: big sales, busy roads and airports, parks crowded."},
+  {"id": "us-independence-day", "name": "Independence Day (US)", "kind": "festival", "countries": ["US"],
+   "when": {"fixed": "07-04"}, "tip": "Fireworks and parades; sales; banks and offices closed; book dinner and transport ahead."},
+  {"id": "us-labor-day", "name": "Labor Day (US)", "kind": "sale", "countries": ["US"],
+   "when": {"nth_weekday": [9, 0, 1]}, "tip": "Long weekend sales, end of summer season; busy travel."},
+  {"id": "us-dst-end", "name": "Clocks go back 1 hour (US/Canada)", "kind": "clock", "countries": ["US", "CA"],
+   "when": {"nth_weekday": [11, 6, 1]}, "tip": "Gain an hour overnight: recheck times for that morning."},
+  {"id": "us-thanksgiving", "name": "Thanksgiving (US)", "kind": "closure", "countries": ["US"],
+   "when": {"nth_weekday": [11, 3, 4]}, "tip": "Most shops and restaurants closed or short hours; the busiest travel days of the year either side."},
+  {"id": "us-black-friday", "name": "Black Friday (US)", "kind": "sale", "countries": ["US"],
+   "when": {"after": "us-thanksgiving", "days": 1}, "length_days": 3,
+   "tip": "Biggest in-store sale weekend. List target items and prices beforehand, compare with home prices, check voltage, warranty and import duty, and leave suitcase space."},
+  {"id": "us-cyber-monday", "name": "Cyber Monday (US)", "kind": "sale", "countries": ["US"],
+   "when": {"after": "us-thanksgiving", "days": 4}, "tip": "Online deals; order early enough to deliver to your stay before you leave."},
+
+  {"id": "good-friday", "name": "Good Friday", "kind": "closure", "countries": ["GB", "IE", "DE", "AU", "NZ", "CA", "SG", "PT", "ES", "IT", "NL", "CH", "AT", "SE", "NO", "DK", "FI"],
+   "when": {"easter": -2}, "tip": "Public holiday in many countries: shops, banks and some attractions closed."},
+  {"id": "easter-monday", "name": "Easter Monday", "kind": "closure", "countries": ["GB", "IE", "DE", "AU", "NZ", "FR", "IT", "NL", "CH", "AT", "SE", "NO", "DK", "FI"],
+   "when": {"easter": 1}, "tip": "Public holiday: reduced transport and many closures."},
+  {"id": "eu-dst-start", "name": "Clocks go forward 1 hour (Europe)", "kind": "clock", "countries": ["GB", "IE", "PT", "ES", "FR", "DE", "IT", "NL", "BE", "CH", "AT", "SE", "NO", "DK", "FI", "GR", "CZ", "PL", "HU"],
+   "when": {"nth_weekday": [3, 6, -1]}, "tip": "Lose an hour overnight: recheck times for that morning."},
+  {"id": "eu-dst-end", "name": "Clocks go back 1 hour (Europe)", "kind": "clock", "countries": ["GB", "IE", "PT", "ES", "FR", "DE", "IT", "NL", "BE", "CH", "AT", "SE", "NO", "DK", "FI", "GR", "CZ", "PL", "HU"],
+   "when": {"nth_weekday": [10, 6, -1]}, "tip": "Gain an hour overnight: recheck times for that morning."},
+
+  {"id": "jp-golden-week", "name": "Golden Week (Japan)", "kind": "crowds", "countries": ["JP"],
+   "when": {"fixed": "04-29"}, "length_days": 7, "tip": "Japan's busiest holiday week: trains, hotels and sights packed and pricier; book everything early."},
+  {"id": "cn-golden-week", "name": "National Day Golden Week (China)", "kind": "crowds", "countries": ["CN"],
+   "when": {"fixed": "10-01"}, "length_days": 7, "tip": "Very crowded sights and transport; prices up."},
+
+  {"id": "christmas-eve", "name": "Christmas Eve", "kind": "closure", "countries": ["US", "CA", "GB", "IE", "DE", "AT", "CH", "NL", "FR", "IT", "ES", "PT", "SE", "NO", "DK", "FI", "AU", "NZ"],
+   "when": {"fixed": "12-24"}, "tip": "Shops close early in many places; in parts of Europe the main celebration and closures start this evening."},
+  {"id": "christmas", "name": "Christmas Day", "kind": "closure", "countries": ["US", "CA", "GB", "IE", "DE", "AT", "CH", "NL", "FR", "IT", "ES", "PT", "SE", "NO", "DK", "FI", "AU", "NZ", "SG", "IN"],
+   "when": {"fixed": "12-25"}, "tip": "Most shops and many restaurants closed in the West; book meals ahead; limited transport."},
+  {"id": "boxing-day", "name": "Boxing Day sales", "kind": "sale", "countries": ["GB", "IE", "CA", "AU", "NZ"],
+   "when": {"fixed": "12-26"}, "tip": "Big post-Christmas sales; public holiday with reduced transport."},
+  {"id": "new-years-eve", "name": "New Year's Eve", "kind": "festival", "countries": ["*"],
+   "when": {"fixed": "12-31"}, "tip": "Fireworks and events; book dinner and transport ahead, expect crowds and surge pricing."}
+ ]
+}
