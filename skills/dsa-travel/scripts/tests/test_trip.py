@@ -147,6 +147,41 @@ class TestTrip(unittest.TestCase):
         self.assertEqual(out["issues"], [])
         self.assertEqual(out["dates"]["nights"], 11)
 
+    def test_clothing_counts_work_and_casual_days(self):
+        t = _trip(purpose="work", activities=[
+            {"date": "2027-03-02", "kind": "work"}, {"date": "2027-03-03", "kind": "work"},
+            {"date": "2027-03-03", "kind": "formal", "name": "Gala"},
+            {"date": "2027-03-04", "kind": "stadium", "name": "Game"}])
+        out = trip.summary(t, D(2027, 1, 1))
+        kinds = {k["kind"]: k for k in out["clothing"]["kinds"]}
+        self.assertEqual(out["clothing"]["trip_days"], 7)  # Mar 1 to Mar 7
+        self.assertEqual(kinds["work"]["days"], 2)
+        self.assertEqual(kinds["casual"]["days"], 5)
+        self.assertEqual(kinds["formal"]["for"], ["Gala"])
+        self.assertEqual(kinds["work"]["per_day"][0]["count"], 2)
+        self.assertEqual([k["kind"] for k in out["clothing"]["kinds"]],
+                         ["work", "formal", "casual", "stadium"])
+        self.assertIn("activities", {p["for"] for p in out["prep"]})
+        self.assertNotIn("work_trip_without_work_days", [i["type"] for i in out["issues"]])
+
+    def test_work_trip_without_work_days_and_unknown_kind(self):
+        t = _trip(purpose="work", activities=[{"date": "2027-03-03", "kind": "opera"}])
+        out = trip.summary(t, D(2027, 1, 1))
+        types = [i["type"] for i in out["issues"]]
+        self.assertIn("work_trip_without_work_days", types)
+        self.assertIn("unknown_activity_kind", types)
+
+    def test_no_activities_is_all_casual(self):
+        out = trip.summary(_trip(), D(2027, 1, 1))
+        self.assertEqual([k["kind"] for k in out["clothing"]["kinds"]], ["casual"])
+        self.assertNotIn("activities", {p["for"] for p in out["prep"]})
+
+    def test_dress_file_kinds_have_items(self):
+        for kind, spec in trip.load_dress().items():
+            with self.subTest(kind=kind):
+                self.assertTrue(spec["label"])
+                self.assertTrue(spec.get("per_day") or spec.get("once"))
+
     def test_add_months_end_of_month(self):
         self.assertEqual(trip._add_months(D(2027, 8, 31), 6), D(2028, 2, 29))
 

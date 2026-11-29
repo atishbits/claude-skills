@@ -76,6 +76,16 @@ Write the trip to `data/skill-data/trips/<id>.json` in the format of `trip-templ
 Mark a leg `international` when it crosses a border. List travellers by label and group (adult,
 child, elder), with `medicines: true` where someone carries regular medicines.
 
+Record what the trip is for and what each day holds, because that decides what to wear:
+
+- `purpose`: `work`, `leisure` or `mixed`.
+- `activities`: one entry per planned activity, `{"date", "kind", "name"}`, with `kind` from
+  `references/dress.json` (`work`, `formal`, `smart-casual`, `stadium`, `beach`, `hike`, `gym`,
+  `religious-site`, `cold-outdoor`). Take them from the itinerary, an agenda or invite in the
+  email or calendar, and the user's own words. Days with no `work` activity count as casual, so
+  list only what changes the clothing. If a work trip's agenda is missing, ask once which days
+  are work days and whether there is a formal dinner.
+
 ## Step 2: research each stop
 
 For each stay, search the web for the travel dates:
@@ -102,7 +112,10 @@ Read `issues` first and tell the user about each at the top: `tight_connection`,
 `long_layover_no_stay`, `night_without_stay`, `stays_overlap`, `legs_out_of_order`. `events` lists
 recurring sales, holidays, closures and clock changes in each stay, with a tip; add the moving
 events from Step 2. `prep` is the dated checklist; `overdue` items go first. `weather` gives flags
-per stay (freezing, cold, hot, rain, snow).
+per stay (freezing, cold, hot, rain, snow). `clothing` counts the days of each kind (work,
+casual, formal, stadium, ...) with the outfits and one-off items each needs;
+`work_trip_without_work_days` and `unknown_activity_kind` in `issues` mean the activities need
+fixing before the packing list is right.
 
 ## Step 4: the prep pack
 
@@ -116,8 +129,12 @@ One document, in this order:
    space.
 4. **Before you leave**: the `prep` list with dates, plus anything Step 2 added (a visa that needs
    an appointment, a vaccine).
-5. **Packing list**, grouped: documents; money; electronics and the right adapters; clothing per
-   stop from the weather flags (layers for cold, rain gear); toiletries; medicines and first aid;
+5. **Packing list**, grouped: documents; money; electronics and the right adapters; **clothing**,
+   built from `clothing`: one line per kind of day with its outfit count and the dates or
+   events it is for ("3 work outfits, business casual: Dec 8 to 10"), then its one-off items,
+   then weather layers from the flags (cold, rain, sun) and anything local norms call for (a
+   dress code in the agenda, covered shoulders at a sacred site, cold air-conditioning). Cut the
+   counts if the stay has laundry and say so; toiletries; medicines and first aid;
    child's items when a child travels (snacks, entertainment, comfort item, car-seat rules); an
    elder's needs when one travels; carry-on essentials; things to buy there instead. Only items
    that apply to this trip. Mark trip-specific items with the reason ("thermals: lows of -5C").
