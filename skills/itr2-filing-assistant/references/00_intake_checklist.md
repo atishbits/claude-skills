@@ -15,6 +15,7 @@ Ask which of these the user has and where the file is. Mark each **Have / Missin
 | 4 | AIS (Annual Information Statement) — PDF **and** JSON | Portal → AIS → Download. PDF password = PAN in lowercase + DOB DDMMYYYY | Line-item income cross-check, SFT entries |
 | 5 | TIS (Taxpayer Information Summary) | Same AIS module | **Primary reconciliation source** — the "Processed by System" column drives prefill |
 | 6 | AIS feedback / Consolidated Feedback PDF (if any submitted) | AIS module | Audit trail for corrections |
+| 6a | **Foreign Assets Information report** — one PDF per calendar year, **every year offered** | Portal → AIS → Compliance Portal → **Reports** → Foreign Assets Information → pick the year → Download PDF. Same password format as the AIS. It is not in the AIS PDF/JSON, the TIS or Form 26AS | What foreign tax authorities have reported about the user. Ask for it **even if the user says they hold nothing abroad**; Phase 6 checks it |
 | 7 | Bank interest certificates (each bank, savings + FD) | Net banking | Schedule OS 1b |
 | 8 | EPF passbook / UAN statement | EPFO member portal | Taxable EPF interest |
 | 9 | Demat / broker capital gains statement (Indian) | Broker — "Tax P&L" or "Capital Gains Statement" for the FY | Schedule CG, 112A/111A |
@@ -62,6 +63,8 @@ Ask which of these the user has and where the file is. Mark each **Have / Missin
 7. Do you hold any foreign bank account, brokerage account, stock, ESOP/RSU, crypto on a foreign
    exchange, immovable property abroad, or signing authority over any foreign account?
    *Any yes → Schedule FA is mandatory, and the Black Money Act penalty regime applies.*
+   *A "no" is not final until the Foreign Assets Information report (row 6a) has been checked: old
+   employer shares and leftover reinvested dividends are easy to forget.*
 8. If RSUs: which plan administrator, and did you sell any shares this FY?
 9. Any foreign remittance under LRS this FY?
 

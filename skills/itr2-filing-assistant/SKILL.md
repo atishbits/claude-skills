@@ -126,7 +126,9 @@ conclusions file before moving on.
 - **Ask before assuming.** Each reference file ends with the questions for that phase. Ask them,
   batched — at most ~6 at a time — never one question per message.
 - **Never skip a phase silently.** If a phase is N/A (no house property, no foreign assets), still
-  write a one-line conclusions file saying so and why.
+  write a one-line conclusions file saying so and why. For a resident (ROR), foreign assets are N/A
+  only after the AIS **Foreign Assets Information** report has been checked, not on the user's word
+  alone.
 - **Save conclusions after every phase, not at the end.** If the session dies, the next one resumes
   from the files.
 - **Prefill is a suspect, not a source.** Portal prefill and AIS are frequently wrong. Reconcile

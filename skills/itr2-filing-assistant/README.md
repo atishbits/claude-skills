@@ -113,6 +113,9 @@ own folder.
   regime, the whole year's dividend dumped into the "Upto 15/6" bucket, AIS reporting cost of
   acquisition as zero, FA rows prefilled with zero balances. The reconciliation ladder is *primary
   document > TIS > AIS > prefill*.
+- **The department's own foreign data sits in a separate report** (AIS → Reports → Foreign Assets
+  Information), not in the AIS PDF, TIS or 26AS. The skill asks for every year of it, even when the
+  user says they hold nothing abroad, and treats a blank year as proof of nothing.
 - **A disclosed foreign asset with undisclosed income** is a visible internal mismatch inside the
   same return. Check #8 of the validation sweep exists for it.
 
