@@ -34,6 +34,7 @@ wins**, and the deviation is recorded with its reason.
 | 18 | Schedule AL present if total income > ₹50L | Missing |
 | 19 | Nothing informational (SFT-005/006, LRS TCS) has been reported as income | Present in OS |
 | 20 | The return is being filed on or before the due date, if any loss is being carried forward | Late |
+| 21 | ROR only: the Foreign Assets Information report was checked for every year offered, and every account and income figure in it is in the matching return or logged as a gap (`05_foreign_assets_and_income.md` §1) | Not checked, or an item is unexplained |
 
 ## 3. Preview-PDF review pass — do not skip
 
@@ -57,5 +58,5 @@ and obvious in the PDF.
 ## 5. Output
 
 Add a `Validation sweep` section to
-`ITR2_Final_Worksheet_and_Prefiling_Checklist.md` recording each of the 20 checks as
+`ITR2_Final_Worksheet_and_Prefiling_Checklist.md` recording each of the 21 checks as
 **PASS / FAIL / WAIVED**, with a one-line note on every FAIL and WAIVED.

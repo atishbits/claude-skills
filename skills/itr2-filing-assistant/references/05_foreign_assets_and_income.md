@@ -12,6 +12,31 @@ foreign asset, was the beneficial owner of one, or had signing authority over a 
 
 RNOR and Non-Residents do not file Schedule FA.
 
+### First, see what the department already holds
+
+Foreign tax authorities send India account data under CRS and FATCA. The department shows it to the
+taxpayer in a separate report, **not** in the AIS PDF/JSON, the TIS or Form 26AS. Do this for every
+ROR user, including one who answers "no" to foreign assets. The user downloads it:
+
+> Portal → AIS (opens the Compliance Portal) → **Reports** → **Foreign Assets Information** → choose
+> the calendar year → Download PDF. The PDF password has the same
+> format as the AIS: PAN in lowercase + DOB DDMMYYYY.
+
+Ask for **every year in the drop-down**, not only this return's year. As of the CBDT note of
+17 July 2026 the display starts at CY 2022, and a year's data starts arriving the following
+September. Then:
+
+1. List each account, balance, dividend, interest and gross-proceeds figure in the conclusions file.
+2. Match each to the user's own statements and to Schedules FA, OS, CG and FSI. The same holding can
+   appear under two account numbers in one year if the broker migrated the account.
+3. Compare earlier years with the returns filed for them. The report is on the **calendar** year, so
+   one report touches two Indian financial years. If a report shows income or an account that a filed
+   return left out, tell the user plainly and record it as a gap.
+
+**The report can prove something was missed. It cannot prove that nothing was.** CBDT's note says it is
+not a complete record. A blank year, or gross proceeds of 0, does not mean there was no asset or sale:
+the user's broker statements decide. If the report cannot be obtained, write `PENDING` and carry on.
+
 ## 2. The reporting period — the single most common error
 
 **Schedule FA is reported on a calendar year basis, not the Indian financial year.**
@@ -112,6 +137,8 @@ stated, and their instruction.
 4. Any dividends, interest, or sale proceeds during the Indian FY? Any foreign tax withheld?
 5. Have you filed Form 67 before? Do you intend to claim FTC this year?
 6. Were foreign assets disclosed in prior years' returns? *(If not, raise the revised-return option.)*
+7. Have you downloaded the Foreign Assets Information report for every year offered (§1)? What does
+   each year show, including "No data available"?
 
 ## 9. Output
 
