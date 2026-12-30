@@ -53,6 +53,37 @@ class FaCheckTest(unittest.TestCase):
         self.assertEqual((r["fix"], r["pending"], r["notes"]), ([], [], []))
         self.assertEqual(r["calendar_year"], 2025)
 
+    def test_revision_status(self):
+        day, status = dt.date, fa_check.revision_status
+        free = status("2026-27", day(2026, 12, 31), 900000)
+        self.assertIn("by 2026-12-31 for no fee", free)
+        self.assertIn("Rs 5,000", free)
+        self.assertIn("2027-03-31", free)
+        late = status("2026-27", day(2027, 1, 1), 500001)
+        self.assertNotIn("no fee", late)
+        self.assertIn("Rs 5,000", late)
+        self.assertIn("Rs 1,000", status("2026-27", day(2027, 3, 31), 500000))
+        both = status("2026-27", day(2027, 1, 1))
+        self.assertIn("Rs 1,000", both)
+        self.assertIn("Rs 5,000", both)
+        self.assertIn("ended", status("2026-27", day(2027, 4, 1), 900000))
+        self.assertIn("confirm", status("2030-31", day(2027, 1, 1)))
+        with self.assertRaises(ValueError):
+            status("2026", day(2027, 1, 1))
+
+    def test_revision_line_only_when_something_to_fix(self):
+        for question, shown in (("yes", False), ("no", True)):
+            data = dict(copy.deepcopy(CLEAN), fa_question=question)
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "in.json")
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump(data, fh)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    fa_check.main(["--ay", "2026-27", "--in", path,
+                                   "--today", "2026-08-01"])
+            self.assertEqual("IF ALREADY FILED" in out.getvalue(), shown)
+
     def test_bad_ay(self):
         for ay in ("2026", "2026-28", "26-27"):
             with self.assertRaises(ValueError):

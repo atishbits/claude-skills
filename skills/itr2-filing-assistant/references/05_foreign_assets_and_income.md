@@ -136,8 +136,11 @@ An intimation accepting a return is not proof that its foreign assets were compl
 
 For each year with a gap, in this order:
 
-1. **Revised return**, while that AY can still be revised. For AY 2026-27 that is 31 March 2027.
-   Confirm the date for any other AY.
+1. **Revised return**, while that AY can still be revised. Run
+   `python3 scripts/fa_check.py --revise-ay 2026-27 --total-income N` and give the user **both**
+   dates: the last day without a fee, then the last day. For AY 2026-27 these are
+   **31 December 2026** and **31 March 2027**; the fee in between is in `references/08`. Lead with
+   the free date. Confirm the dates for any other AY.
 2. **A disclosure scheme, if one is open.** The Foreign Assets of Small Taxpayers Disclosure Scheme,
    2026 (FAST-DS) takes Form 1 until **31 December 2026**. Confirm these terms on the portal first:
    - undisclosed asset or income: 30% tax plus an equal amount, 60% in all, up to ₹1 crore;

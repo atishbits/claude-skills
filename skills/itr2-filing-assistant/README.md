@@ -108,6 +108,8 @@ own folder.
 values copied into the wrong row, income missing from Schedule FSI, shares that left an account
 without a declared sale, and a US W-8BEN form about to run out. It reads a JSON file in your own
 folder.
+With `--revise-ay` it gives the last day to revise a filed return
+without a fee, the last day of all, and the fee in between.
 
 ## Things this catches that are easy to miss
 

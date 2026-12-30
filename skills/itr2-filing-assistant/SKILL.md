@@ -159,10 +159,13 @@ python3 scripts/fx.py --amount 1000 --currency USD \
 
 python3 scripts/fa_check.py --ay 2026-27 --in <working folder>/fa_check.json
 python3 scripts/fa_check.py --w8ben-signed 2023-05-01
+python3 scripts/fa_check.py --revise-ay 2026-27 --total-income N
 ```
 
 `fa_check.py` compares what the return says about foreign assets with what the statements say; its
-docstring gives the input format. It cannot find an account nobody listed.
+docstring gives the input format. It cannot find an account nobody listed. When a filed return needs
+correcting, for any reason, run `--revise-ay` and tell the user the last day without a fee as well
+as the last day.
 
 `tax_calc.py --compare` runs both regimes and prints the delta — that is Phase 8's deliverable.
 `fx.py` will not guess an exchange rate: run it without `--rate` and it tells you *which date's* SBI

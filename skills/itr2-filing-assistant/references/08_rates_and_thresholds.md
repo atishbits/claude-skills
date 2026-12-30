@@ -82,6 +82,18 @@ Nil up to ₹2,50,000 · 5% to ₹5,00,000 · 20% to ₹10,00,000 · 30% above.
 - **234C** — deferment of instalments. Cumulative targets: **15 Jun 15% · 15 Sep 45% · 15 Dec 75% ·
   15 Mar 100%**
 
+### Revising a filed return — s.139(5) and s.234-I
+
+| Revised return filed | Fee |
+|---|---|
+| Up to 31 December 2026 | Nil |
+| 1 January – 31 March 2027, total income up to ₹5,00,000 | ₹1,000 |
+| 1 January – 31 March 2027, total income above ₹5,00,000 | ₹5,000 |
+| After 31 March 2027, or once the assessment is completed | Cannot be revised |
+
+The fee has its own line in Part B-TTI (13da). Source: Finance Bill 2026, clauses 5 and 12, and its
+memorandum; confirm on the portal before filing. `fa_check.py --revise-ay` applies this table.
+
 ---
 
 ## Using the calculator

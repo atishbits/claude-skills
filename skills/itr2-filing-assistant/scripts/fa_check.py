@@ -7,6 +7,7 @@ know about an account nobody listed.
 
     python3 fa_check.py --ay 2026-27 --in <working folder>/fa_check.json
     python3 fa_check.py --w8ben-signed 2023-05-01
+    python3 fa_check.py --revise-ay 2026-27 --total-income 900000
 
 Input (keep it in the assessee's working folder, never in the skills repo).
 Amounts are rupees; leave out what is not known and it is reported as PENDING:
@@ -48,6 +49,13 @@ RELIEF_LIMIT = 2_000_000
 FIRST_FAI_YEAR = 2022
 SHARE_TOLERANCE = 0.001
 
+# Section 139(5) and 234-I, Income-tax Act 1961, as proposed in the Finance Bill
+# 2026: AY -> (last day without a fee, last day to revise). Add an AY only after
+# reading the law for it.
+REVISION_DATES = {"2026-27": (dt.date(2026, 12, 31), dt.date(2027, 3, 31))}
+REVISION_FEE_INCOME_LIMIT = 500_000
+REVISION_FEE_LOW, REVISION_FEE_HIGH = 1_000, 5_000
+
 
 def fa_year(ay: str) -> int:
     """Calendar year that Schedule FA covers: AY 2026-27 -> 2025."""
@@ -60,6 +68,28 @@ def fa_year(ay: str) -> int:
 def w8ben_expiry(signed: dt.date) -> dt.date:
     """Last day of the third calendar year after the year of signing."""
     return dt.date(signed.year + 3, 12, 31)
+
+
+def revision_status(ay: str, today: dt.date, total_income: int | None = None) -> str:
+    """Whether a filed return can still be revised, by when, and for what fee."""
+    fa_year(ay)
+    if ay not in REVISION_DATES:
+        return (f"AY {ay}: revision dates are not in this script; "
+                "confirm them on the portal")
+    free, last = REVISION_DATES[ay]
+    if today > last:
+        return f"AY {ay}: the time to revise ended on {last}"
+    if total_income is None:
+        fee = (f"Rs {REVISION_FEE_LOW:,} (total income up to Rs "
+               f"{REVISION_FEE_INCOME_LIMIT:,}) or Rs {REVISION_FEE_HIGH:,}")
+    elif total_income <= REVISION_FEE_INCOME_LIMIT:
+        fee = f"Rs {REVISION_FEE_LOW:,}"
+    else:
+        fee = f"Rs {REVISION_FEE_HIGH:,}"
+    if today <= free:
+        return (f"AY {ay}: revise by {free} for no fee; after that a fee of {fee} "
+                f"applies until {last}, the last day")
+    return f"AY {ay}: revise by {last}, with a fee of {fee}"
 
 
 def _rows(data, cy):
@@ -160,9 +190,18 @@ def main(argv=None) -> int:
     ap.add_argument("--in", dest="path")
     ap.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today())
     ap.add_argument("--w8ben-signed", type=dt.date.fromisoformat)
+    ap.add_argument("--revise-ay", help="show the last dates and fee for revising")
+    ap.add_argument("--total-income", type=int)
     a = ap.parse_args(argv)
     if a.w8ben_signed:
         print(f"W-8BEN signed {a.w8ben_signed} runs out on {w8ben_expiry(a.w8ben_signed)}")
+        return 0
+    if a.revise_ay:
+        try:
+            print(revision_status(a.revise_ay, a.today, a.total_income))
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
         return 0
     if not (a.ay and a.path):
         ap.error("--ay and --in are both needed")
@@ -176,6 +215,8 @@ def main(argv=None) -> int:
     for key, head in (("fix", "FIX"), ("pending", "PENDING"), ("notes", "NOTE")):
         for line in result[key]:
             print(f"{head}: {line}")
+    if result["fix"]:
+        print("IF ALREADY FILED: " + revision_status(a.ay, a.today, a.total_income))
     if not (result["fix"] or result["pending"]):
         print("OK: nothing contradicts. This does not prove every account was listed.")
         return 0
