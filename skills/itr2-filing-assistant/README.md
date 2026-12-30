@@ -111,6 +111,10 @@ folder.
 With `--revise-ay` it gives the last day to revise a filed return
 without a fee, the last day of all, and the fee in between.
 
+`law_check.py` keeps the skill honest about its age. In every filing the skill lists the rates, limits
+and dates it holds, looks them up in the latest Finance Act, ITR-2 form and circulars, and recommends
+an update when it is behind. Those searches contain only the rule and the year, nothing about you.
+
 ## Things this catches that are easy to miss
 
 - **Foreign assets are checked in every filing, for every person**, whatever they answer: past

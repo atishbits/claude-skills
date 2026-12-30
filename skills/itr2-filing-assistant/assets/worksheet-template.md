@@ -87,7 +87,7 @@ One block per property.
 | ☐ | BFLA — brought-forward set off | | prior-year CFL |
 | ☐ | CFL — losses carried forward, year-wise | | |
 
-## Schedule AL — if total income > ₹50L
+## Schedule AL — if total income > ₹1cr
 
 | ✔ | Item | Cost (₹) |
 |---|------|----------|
@@ -124,13 +124,14 @@ One block per property.
 
 ## Pre-submission checklist
 
+- ☐ Law check run for this AY; every difference reported
 - ☐ Regime selected correctly in the utility
 - ☐ All TDS/TCS credits claimed and matching 26AS
 - ☐ Form 67 filed (if claiming FTC)
 - ☐ AIS feedback submitted for any incorrect entry
 - ☐ Schedule CFL shows the current year's loss
 - ☐ Schedule FA complete and on the calendar-year basis
-- ☐ Schedule AL filled (if income > ₹50L)
+- ☐ Schedule AL filled (if income > ₹1cr)
 - ☐ Preview PDF reviewed line by line against the conclusions files
 - ☐ Bank account pre-validated for the refund
 - ☐ Self-assessment tax paid, challan entered, **and the return re-validated after payment**

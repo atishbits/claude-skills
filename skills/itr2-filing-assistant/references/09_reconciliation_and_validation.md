@@ -31,12 +31,13 @@ wins**, and the deviation is recorded with its reason.
 | 15 | Part B-TI head totals equal the sum of each schedule | ≠ |
 | 16 | Part B-TTI tax computation matches `tax_calc.py` independently | ≠ |
 | 17 | The refund bank account is pre-validated and is in the return | Not validated |
-| 18 | Schedule AL present if total income > ₹50L | Missing |
+| 18 | Schedule AL present if total income > ₹1cr | Missing |
 | 19 | Nothing informational (SFT-005/006, LRS TCS) has been reported as income | Present in OS |
 | 20 | The return is being filed on or before the due date, if any loss is being carried forward | Late |
 | 21 | ROR only: the Foreign Assets Information report was checked for every year offered, and every account and income figure in it is in the matching return or logged as a gap (`05_foreign_assets_and_income.md` §1) | Not checked, or an item is unexplained |
 | 22 | ROR only: `scripts/fa_check.py` run on the **preview PDF's** figures, including the answer to "any asset outside India" in Part B-TTI | Any FIX line; the question says NO while Schedule FA has rows |
 | 23 | ROR only: every earlier year that held a foreign asset declared it (`05_foreign_assets_and_income.md` §8) | A year is undeclared or not seen, with no decision logged |
+| 24 | `scripts/law_check.py --in` run in this filing (`12_law_updates.md`) | Any UPDATE NEEDED or UNVERIFIED line not reported to the user |
 
 ## 3. Preview-PDF review pass — do not skip
 

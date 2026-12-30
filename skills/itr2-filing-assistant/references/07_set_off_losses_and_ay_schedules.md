@@ -24,7 +24,7 @@ Open the **full prior-year ITR PDF** (not the acknowledgement) and check:
 
 ## 3. Schedule AL (Assets & Liabilities)
 
-Mandatory when **total income exceeds ₹50,00,000**. Report the **cost** — not market value — of:
+Mandatory when **total income exceeds ₹1,00,00,000**. Report the **cost** — not market value — of:
 
 - immovable property
 - jewellery / bullion

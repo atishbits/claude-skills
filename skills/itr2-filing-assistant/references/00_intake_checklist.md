@@ -44,7 +44,7 @@ Ask which of these the user has and where the file is. Mark each **Have / Missin
    preceding 4 FYs **only** if residential status is genuinely uncertain.)
 3. Are you a director in any company, or do you hold unlisted equity shares? *Either forces ITR-2 and
    needs its own disclosure table.*
-4. Is your total income likely above ₹50 lakh? *Triggers mandatory Schedule AL.*
+4. Is your total income likely above ₹1 crore? *Triggers mandatory Schedule AL.*
 
 **Income heads present this year** (yes/no each)
 
