@@ -19,7 +19,12 @@ ITR2_Schedule_FA_conclusions.md
 ITR2_SetOff_and_TaxesPaid_conclusions.md
 ITR2_Tax_Computation_and_Regime_Comparison.md
 ITR2_Final_Worksheet_and_Prefiling_Checklist.md
+STATUS.md
 ```
+
+`STATUS.md` is the page to open first in a later session: what is done, then a table of what is open
+(what, by when, who must do it, status). Update it at the end of every session. Keep one for each
+assessee, and list dated foreign-asset items first.
 
 ## 2. Mandatory structure of every conclusions file
 

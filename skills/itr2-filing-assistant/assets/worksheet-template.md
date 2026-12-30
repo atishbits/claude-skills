@@ -67,6 +67,9 @@ One block per property.
 | ☐ | A3 | One row per issuer, lots aggregated | initial / peak / closing distinct |
 | ☐ | B/C/D/E | Property, other assets, signing authority, trusts | |
 | ☐ | | FX convention recorded | SBI TT buying rate |
+| ☐ | Part B-TTI | "Any asset outside India?" answered YES if any row above is filled | preview PDF |
+| ☐ | | Earlier years checked; each gap revised, disclosed or logged | year-by-year table |
+| ☐ | | `fa_check.py` shows no FIX line | run on the preview PDF |
 
 ## Schedules FSI / TR / Form 67
 

@@ -18,9 +18,9 @@ legal name and address are on the plan statements.
 | **Grant** | Nothing | — |
 | **Vest** | Perquisite u/s 17(2) = FMV on vest date × shares vested, converted at the TT buying rate. Employer withholds TDS, usually by withholding shares. | Form 16 Part B line 1b + Form 12BA item 17 — **already inside gross salary; do not report again** |
 | **Holding** | No income, but the holding must be disclosed | Schedule FA **A3** (and the account in **A2**) |
-| **Dividend received** | Taxable in India at slab rates. US withholds 25% by default, **15% with a valid W-8BEN** on file (India–US DTAA Article 10) | Schedule OS 1a + FSI + TR + Form 67 |
+| **Dividend received** | Taxable in India at slab rates. US withholds 30% by default, **25% with a valid W-8BEN** on file. The 15% rate in India–US DTAA Article 10 is only for a company owning 10% or more of the payer | Schedule OS 1a + FSI + TR + Form 67 |
 | **Sale** | Capital gain = sale proceeds − FMV on vest date. Held > 24 months → LTCG 12.5% without indexation; else slab | Schedule CG + FSI |
-| **Sell-to-cover at vest** | Usually shares *withheld by the employer*, not a sale by the employee — verify against the vest report | **Ask before assuming** |
+| **Sell-to-cover at vest** | Either shares *withheld by the employer* (not a sale) or shares **sold in the employee's name** to pay the tax (a sale, to be reported even when the gain is near nil). A plan can switch from one to the other mid-year | Opening + received − closing = shares that left. `fa_check.py` compares that with the sales declared; get the transaction history for any difference |
 
 **Documents to request:** the year-end (**calendar**) account statement showing closing market value
 and cash balance; the full vest/grant history with per-vest FMV; Form 1042-S; any trade
@@ -76,5 +76,7 @@ once in the conclusions file so it is reusable next year.**
    US stock? *(Two different accounts — both need separate FA rows.)*
 2. Do you have the **31 December** statement from each?
 3. Did you sell anything? Was any "sell to cover" an actual sale in your name?
-4. Is a W-8BEN on file? *(It sets the US withholding rate — 15% vs 25%.)*
+4. Is a W-8BEN on file, and when was it signed? *(Without one, dividends are withheld at 30% rather
+   than 25%, and sale proceeds may face backup withholding. It lasts until 31 December of the third
+   year after signing. Check that it is valid before any sale.)*
 5. How much did you remit under LRS this year, and what TCS was collected?
