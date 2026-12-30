@@ -29,7 +29,7 @@ Ask which of these the user has and where the file is. Mark each **Have / Missin
 | 17 | Rent agreement + rent receipts (if let out) | Self | Schedule HP gross rent |
 | 18 | Municipal tax paid receipt | Municipal body | Schedule HP deduction |
 | 19 | Home loan interest certificate | Lender | Sec 24(b) |
-| 20 | **Prior year ITR — the full PDF, not the acknowledgement** | Portal → View Filed Returns | Brought-forward losses (Schedule CFL), FA continuity, regime consistency |
+| 20 | **Prior year ITR — the full PDF, not the acknowledgement** | Portal → View Filed Returns | Brought-forward losses (Schedule CFL), FA continuity, regime consistency. If foreign assets were ever held, get **every** return since the first one: Phase 6 checks each |
 | 21 | Advance / self-assessment tax challans | Bank / AIS Part B | Taxes paid |
 | 22 | Chapter VI-A proofs (**only if old regime**) | Self | 80C/80D/80G etc. |
 
@@ -64,7 +64,8 @@ Ask which of these the user has and where the file is. Mark each **Have / Missin
    exchange, immovable property abroad, or signing authority over any foreign account?
    *Any yes → Schedule FA is mandatory, and the Black Money Act penalty regime applies.*
    *A "no" is not final until the Foreign Assets Information report (row 6a) has been checked: old
-   employer shares and leftover reinvested dividends are easy to forget.*
+   employer shares and leftover reinvested dividends are easy to forget. Ask about past employers by
+   name.*
 8. If RSUs: which plan administrator, and did you sell any shares this FY?
 9. Any foreign remittance under LRS this FY?
 

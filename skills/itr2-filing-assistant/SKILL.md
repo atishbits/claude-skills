@@ -48,6 +48,15 @@ computation and validation; the user types the final figures into the income tax
    PAN, Aadhaar, bank account numbers or full broker account numbers into chat/summary output unless
    the user asks — keep them only in the working files. Do not persist any of it into long-term
    memory.
+8. **Check foreign assets in every filing, for every assessee, whatever they answer.** Do all four
+   for each resident (ROR), including a spouse or parent helped in the same session:
+   - the Foreign Assets Information report for every year offered (`references/05` §1);
+   - employer shares ever granted, including by past employers, and self-bought foreign stock;
+   - earlier returns: any year that held foreign assets but did not declare them (`references/05` §8);
+   - `python3 scripts/fa_check.py`, once on the worksheet and again on the preview PDF.
+
+   Start this in Phase 1, because the reports need the user's login and a missed year may have a
+   closing date.
 
 ## Token discipline (progressive disclosure)
 
@@ -103,12 +112,12 @@ conclusions file before moving on.
 | Phase | Name | Read this reference | Exit condition |
 |-------|------|---------------------|----------------|
 | 0 | Applicability & regime check | `references/08_rates_and_thresholds.md` | ITR-2 confirmed the correct form; regime chosen |
-| 1 | Document intake & inventory | `references/00_intake_checklist.md` | Inventory file written; gaps listed |
+| 1 | Document intake & inventory | `references/00_intake_checklist.md` | Inventory file written; gaps listed; foreign-asset check started (rule 8) |
 | 2 | Salary | `references/01_schedule_salary.md` | Salary conclusions file written |
 | 3 | House property | `references/02_schedule_house_property.md` | HP conclusions file written |
 | 4 | Capital gains | `references/04_schedule_capital_gains.md` | CG conclusions file written |
 | 5 | Other sources | `references/03_schedule_other_sources.md` | OS conclusions file written |
-| 6 | Foreign assets & income | `references/05_foreign_assets_and_income.md`, then `references/06_us_equity_rsu_playbook.md` | FA/FSI/TR conclusions file written |
+| 6 | Foreign assets & income | `references/05_foreign_assets_and_income.md`, then `references/06_us_equity_rsu_playbook.md` | FA/FSI/TR conclusions file written; `fa_check.py` run; earlier years checked |
 | 7 | Set-off, carry-forward, AL, taxes paid | `references/07_set_off_losses_and_ay_schedules.md` | CYLA/BFLA/CFL/AL/taxes-paid file written |
 | 8 | Tax computation & regime comparison | `references/08_rates_and_thresholds.md` + `scripts/tax_calc.py` | Liability/refund computed under both regimes |
 | 9 | Reconciliation & validation sweep | `references/09_reconciliation_and_validation.md` | All checks pass or are explicitly waived |
@@ -147,7 +156,13 @@ python3 scripts/tax_calc.py --selftest
 
 python3 scripts/fx.py --amount 1000 --currency USD \
   --date 2025-11-14 --basis rule115 [--rate 84.1234]
+
+python3 scripts/fa_check.py --ay 2026-27 --in <working folder>/fa_check.json
+python3 scripts/fa_check.py --w8ben-signed 2023-05-01
 ```
+
+`fa_check.py` compares what the return says about foreign assets with what the statements say; its
+docstring gives the input format. It cannot find an account nobody listed.
 
 `tax_calc.py --compare` runs both regimes and prints the delta — that is Phase 8's deliverable.
 `fx.py` will not guess an exchange rate: run it without `--rate` and it tells you *which date's* SBI

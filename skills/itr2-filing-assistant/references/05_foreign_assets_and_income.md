@@ -126,7 +126,32 @@ stated, and their instruction.
 - If a prior year's FA disclosure was missed, a revised return for that AY (if still within time)
   closes the gap. Recommend it, and record the revised acknowledgement number.
 
-## 8. Questions to ask
+## 8. Earlier years — check them in every filing
+
+Build one row per calendar year, from the first foreign grant, account or purchase to now: what was
+held, what income or sale it produced, whether the return for it declared both. Use broker
+statements and the filed-return PDFs, not memory. Write `not seen` for a return you have not read.
+
+An intimation accepting a return is not proof that its foreign assets were complete.
+
+For each year with a gap, in this order:
+
+1. **Revised return**, while that AY can still be revised. For AY 2026-27 that is 31 March 2027.
+   Confirm the date for any other AY.
+2. **A disclosure scheme, if one is open.** The Foreign Assets of Small Taxpayers Disclosure Scheme,
+   2026 (FAST-DS) takes Form 1 until **31 December 2026**. Confirm these terms on the portal first:
+   - undisclosed asset or income: 30% tax plus an equal amount, 60% in all, up to ₹1 crore;
+   - asset bought from taxed income, or while non-resident, but left out of Schedule FA: flat
+     ₹1 lakh, up to ₹5 crore;
+   - payment is due within two months of the order; it protects only what is declared.
+3. **Neither open:** state the exposure once (§7), and record the user's choice in the `DECISION LOG`.
+
+Selling the asset now does not cure an earlier year that left it out.
+
+The ₹20,00,000 relief in §7 covers the penalty for non-disclosure. It does not cover tax on income
+that was missed.
+
+## 9. Questions to ask
 
 1. Do you hold any foreign bank account, brokerage account, stock, RSU/ESPP, foreign crypto, foreign
    insurance policy, foreign property, or signing authority over a foreign account — **at any point
@@ -139,9 +164,12 @@ stated, and their instruction.
 6. Were foreign assets disclosed in prior years' returns? *(If not, raise the revised-return option.)*
 7. Have you downloaded the Foreign Assets Information report for every year offered (§1)? What does
    each year show, including "No data available"?
+8. Has any employer, present or past, ever given you shares, options or an ESPP? Did leftover shares
+   or reinvested dividends stay in the account? *(Reinvested dividends are taxable too.)*
+9. When was the W-8BEN signed for each US account? *(`fa_check.py --w8ben-signed` gives its last day.)*
 
-## 9. Output
+## 10. Output
 
 `ITR2_Schedule_FA_conclusions.md`, in the structure required by `10_output_templates.md`. State
-explicitly, in the file: the calendar-year window used, the FX convention used, and the A2-vs-A3
-split reasoning.
+explicitly, in the file: the calendar-year window used, the FX convention used, the A2-vs-A3
+split reasoning, the year-by-year table from §8, and the output of `fa_check.py`.

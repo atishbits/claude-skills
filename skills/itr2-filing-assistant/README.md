@@ -104,8 +104,16 @@ is the transaction date. Give it the event date and it tells you which date's SB
 look up. **It never guesses a rate** — you supply it, or keep looked-up rates in a JSON file in your
 own folder.
 
-## Three things this catches that are easy to miss
+`fa_check.py` compares the foreign-asset part of the return with the statements: the yes/no question,
+values copied into the wrong row, income missing from Schedule FSI, shares that left an account
+without a declared sale, and a US W-8BEN form about to run out. It reads a JSON file in your own
+folder.
 
+## Things this catches that are easy to miss
+
+- **Foreign assets are checked in every filing, for every person**, whatever they answer: past
+  employers' shares, earlier returns that left an asset out, and the "any asset outside India"
+  question, which can say NO while Schedule FA is filled in.
 - **Schedule FA runs on the calendar year** (1 Jan – 31 Dec), while foreign *income* runs on the
   financial year. Broker "tax reports" are frequently produced on the wrong window and cannot be
   used for peak/closing values.
