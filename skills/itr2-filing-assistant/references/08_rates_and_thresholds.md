@@ -61,7 +61,7 @@ Nil up to ₹2,50,000 · 5% to ₹5,00,000 · 20% to ₹10,00,000 · 30% above.
 
 - 112A LTCG exemption: **₹1,25,000**
 - House-property loss set-off cap: **₹2,00,000**
-- Schedule AL trigger: total income above **₹50,00,000**
+- Schedule AL trigger: total income above **₹1,00,00,000**
 - Taxable EPF interest threshold: **₹2,50,000** (₹5,00,000 where the employer makes no contribution)
 - Loss carry-forward: **8 years**
 - Black Money Act penalty **₹10,00,000**, with a **₹20,00,000** non-immovable de-minimis from
@@ -70,7 +70,7 @@ Nil up to ₹2,50,000 · 5% to ₹5,00,000 · 20% to ₹10,00,000 · 30% above.
 ### Due dates — non-audit individual
 
 - Original return: **31 July of the AY**
-- Belated / revised: **31 December of the AY**
+- Belated return: **31 December of the AY**. Revised return: see *Revising a filed return* below
 - Updated return (ITR-U): up to **48 months** from the end of the AY, with additional tax
 - **Filing after the due date forfeits carry-forward of losses** — other than house-property loss and
   unabsorbed depreciation

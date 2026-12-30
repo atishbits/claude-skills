@@ -16,6 +16,8 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
+  - WebSearch
+  - WebFetch
   - Bash(python3 *)
 ---
 
@@ -57,6 +59,10 @@ computation and validation; the user types the final figures into the income tax
 
    Start this in Phase 1, because the reports need the user's login and a missed year may have a
    closing date.
+9. **Check the law in every filing, before computing anything.** Follow `references/12_law_updates.md`:
+   compare what this skill holds with the latest Finance Act, ITR-2 form and CBDT circulars, run
+   `scripts/law_check.py`, tell the user about every difference, and recommend updating the skill
+   when it is behind. Search for rules only; no personal data goes into a query.
 
 ## Token discipline (progressive disclosure)
 
@@ -111,7 +117,7 @@ conclusions file before moving on.
 
 | Phase | Name | Read this reference | Exit condition |
 |-------|------|---------------------|----------------|
-| 0 | Applicability & regime check | `references/08_rates_and_thresholds.md` | ITR-2 confirmed the correct form; regime chosen |
+| 0 | Applicability, law & regime check | `references/12_law_updates.md`, then `references/08_rates_and_thresholds.md` | ITR-2 confirmed the correct form; `law_check.py` run and differences reported; regime chosen |
 | 1 | Document intake & inventory | `references/00_intake_checklist.md` | Inventory file written; gaps listed; foreign-asset check started (rule 8) |
 | 2 | Salary | `references/01_schedule_salary.md` | Salary conclusions file written |
 | 3 | House property | `references/02_schedule_house_property.md` | HP conclusions file written |
@@ -160,6 +166,8 @@ python3 scripts/fx.py --amount 1000 --currency USD \
 python3 scripts/fa_check.py --ay 2026-27 --in <working folder>/fa_check.json
 python3 scripts/fa_check.py --w8ben-signed 2023-05-01
 python3 scripts/fa_check.py --revise-ay 2026-27 --total-income N
+
+python3 scripts/law_check.py --ay 2026-27 [--in <working folder>/law_check.json]
 ```
 
 `fa_check.py` compares what the return says about foreign assets with what the statements say; its
